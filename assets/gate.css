@@ -1,0 +1,191 @@
+/* Entry screen ("gate"): shown while the 3D scene loads, then lets the visitor in.
+   Built from the site's own pieces: Geist, warm ink, one red accent, thin rules, glass pills.
+   --ps is the smoothed load progress (0 to 1), set every frame by gate.js. */
+
+#loader {
+  --ps: 0;
+  display: block;
+  overflow: hidden;
+  background: #000;
+  transition: opacity 1.2s var(--ease), visibility 1.2s, background-color 1.8s var(--ease),
+    -webkit-backdrop-filter 1.8s var(--ease), backdrop-filter 1.8s var(--ease);
+}
+/* once ready, the live 3D hero shows through, softly blurred */
+#loader.shown {
+  background: rgba(0, 0, 0, 0.46);
+  -webkit-backdrop-filter: blur(9px) saturate(1.15);
+  backdrop-filter: blur(9px) saturate(1.15);
+}
+#loader.done { opacity: 0; visibility: hidden; }
+html.gate #ui { visibility: hidden; }
+
+/* ---------- atmosphere ---------- */
+.gate-bg, .gate-bg i { position: absolute; inset: 0; pointer-events: none; }
+.gate-vignette { background: radial-gradient(120% 90% at 50% 50%, transparent 35%, rgba(0, 0, 0, 0.78) 100%); }
+.gate-grain {
+  opacity: 0.06; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* the red thread, drawn down the screen as the scene loads */
+.gate-thread {
+  left: 50%; right: auto; width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--accent) 12%, var(--accent) 88%, transparent);
+  box-shadow: 0 0 12px var(--accent), 0 0 32px rgba(255, 58, 38, 0.45);
+  transform-origin: top; transform: scaleY(var(--ps));
+  transition: opacity 1.4s var(--ease);
+}
+#loader.shown .gate-thread { opacity: 0; }
+
+/* thin corner brackets, like the site's HUD */
+.gate-frame { position: absolute; inset: clamp(14px, 2.2vw, 28px); pointer-events: none; }
+.gate-frame i { position: absolute; width: 18px; height: 18px; border: 0 solid var(--line); }
+.gate-frame .tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.gate-frame .tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.gate-frame .bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.gate-frame .br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+
+/* ---------- top + bottom bars ---------- */
+.gate-top, .gate-foot {
+  position: absolute; left: var(--gutter); right: var(--gutter);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; color: var(--ink-2);
+}
+.gate-top { top: calc(var(--gutter) * 0.75 + 8px); }
+.gate-foot { bottom: calc(var(--gutter) * 0.75 + 8px); }
+.gate-id { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); justify-self: start; }
+.gate-id .mark-word { font-size: 12px; }
+.gate-id .mark-line { transform-origin: 0; transform: scaleX(calc(0.25 + var(--ps) * 0.75)); }
+.gate-count { justify-self: center; font-variant-numeric: tabular-nums; }
+.gate-count b { color: var(--ink); font-weight: 400; display: inline-block; min-width: 2.2ch; text-align: right; }
+.gate-count em { color: var(--ink-3); font-style: normal; margin: 0 0.6em; }
+.gate-right { justify-self: end; }
+.gate-open { display: inline-flex; align-items: center; gap: 10px; justify-self: start; }
+.gate-open .gate-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.gate-hint { justify-self: end; }
+.gate-foot > * { transition: opacity 1s var(--ease) 0.4s; }
+#loader:not(.shown) .gate-foot > * { opacity: 0; }
+
+/* chapter index, lighting up as each part of the story loads; hover previews a chapter */
+.gate-index {
+  position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); z-index: 2;
+  list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; text-align: right;
+}
+.gate-index li { position: relative; padding: 2px 0; color: var(--ink-3); transition: color 0.8s var(--ease); font-variant-numeric: tabular-nums; }
+.gate-index li small { margin-right: 10px; color: inherit; opacity: 0.7; transition: color 0.8s var(--ease); }
+.gate-index li.lit { color: var(--ink-2); }
+.gate-index li.lit small { color: var(--accent); opacity: 1; }
+.gate-index li:hover { color: var(--ink); }
+.gate-index li span.gate-peek {
+  position: absolute; right: calc(100% + 18px); top: 50%; width: max-content; max-width: 30ch; text-align: left;
+  padding: 7px 11px; border-radius: 999px; color: var(--ink); background: rgba(10, 8, 8, 0.6);
+  border: 1px solid var(--line); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 0; transform: translateY(-50%); pointer-events: none; transition: opacity 0.3s var(--ease);
+}
+.gate-index li:hover span.gate-peek { opacity: 1; }
+
+/* ---------- centre: loading state ---------- */
+.loader-inner { position: absolute; inset: 0; display: grid; place-items: center; gap: 0; pointer-events: none; }
+.gate-loading, .loader-enter { grid-area: 1 / 1; }
+.gate-loading {
+  display: grid; justify-items: center; gap: 18px;
+  transition: opacity 0.5s var(--ease), filter 0.5s var(--ease);
+}
+/* The site's own stylesheet shows .loader-enter (and hides the bar) as soon as the main script
+   marks the loader "ready". Hold both until the smoothed counter reaches 100 ("shown"). */
+#loader.ready:not(.shown) .loader-enter { opacity: 0; pointer-events: none; transform: none; }
+#loader.ready:not(.shown) .loader-bar { opacity: 1; }
+#loader.shown .gate-loading { opacity: 0; filter: blur(6px); }
+.gate-k { color: var(--ink-2); display: flex; align-items: center; gap: 14px; }
+.gate-k .ch-rule::after { transform: scaleX(var(--ps)); }
+.gate-num {
+  margin: 0; color: var(--ink); font-family: var(--f-display); font-weight: 200; letter-spacing: -0.05em;
+  font-size: clamp(72px, 13vw, 180px); line-height: 0.9; font-variant-numeric: tabular-nums;
+  background: rgba(0, 0, 0, 0.55); padding: 0 0.12em; /* keeps the thread from crossing the digits */
+}
+.loader-bar { width: min(340px, 64vw); height: 1px; background: rgba(242, 238, 231, 0.14); position: relative; }
+/* the main script steps #loader-fill; the smoothed value drives it instead */
+.loader-bar i {
+  position: absolute; inset: 0; background: var(--accent); box-shadow: 0 0 10px var(--accent);
+  transform-origin: 0; transform: scaleX(var(--ps)) !important; transition: none !important;
+}
+#loader.shown .loader-bar { opacity: 1; }
+
+/* ---------- centre: ready state ---------- */
+.loader-enter {
+  display: grid; justify-items: center; text-align: center; gap: 0; margin: 0;
+  opacity: 0; pointer-events: none; transform: none;
+  transition: opacity 0.9s var(--ease);
+}
+/* fade in only after the loading view has fully faded out */
+#loader.shown .loader-enter { transition: opacity 0.9s var(--ease) 0.55s; }
+#loader.shown .loader-enter { opacity: 1; pointer-events: auto; transform: none; }
+.gate-title {
+  margin: 0; font-family: var(--f-display); font-weight: 300; letter-spacing: -0.04em; line-height: 0.96;
+  font-size: clamp(40px, 6.4vw, 96px); text-wrap: balance;
+}
+.gate-title em { color: var(--ink-2); font-style: normal; }
+.gate-sub { margin: 18px 0 34px; max-width: 40ch; color: var(--ink-2); font-size: clamp(14px, 1.15vw, 16px); line-height: 1.5; }
+
+/* the Enter button: a still reticle */
+.gate-go {
+  --s: 148px;
+  position: relative; width: var(--s); height: var(--s); border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: transparent; color: var(--ink); font: inherit; display: grid; place-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.gate-go .gate-core {
+  width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--ink) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  font-size: 15px; font-weight: 450; letter-spacing: 0.01em;
+}
+.gate-go:hover .gate-core, .gate-go:focus-visible .gate-core { background: var(--ink); color: #0b0b0d; }
+.gate-go:focus-visible { outline: none; }
+.gate-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gate-ring text { fill: var(--ink-2); font-size: 9.6px; letter-spacing: 0.32em; font-family: var(--f-display); text-transform: uppercase; }
+.gate-ticks { position: absolute; inset: -14px; pointer-events: none; }
+.gate-ticks i { position: absolute; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.gate-ticks i:nth-child(1), .gate-ticks i:nth-child(2) { left: 50%; width: 1px; height: 12px; margin-left: -0.5px; }
+.gate-ticks i:nth-child(1) { top: 0; } .gate-ticks i:nth-child(2) { bottom: 0; }
+.gate-ticks i:nth-child(3), .gate-ticks i:nth-child(4) { top: 50%; height: 1px; width: 12px; margin-top: -0.5px; }
+.gate-ticks i:nth-child(3) { left: 0; } .gate-ticks i:nth-child(4) { right: 0; }
+
+/* sound: one switch instead of two buttons, no animation */
+.gate-sound { margin-top: 30px; display: grid; justify-items: center; gap: 10px; }
+.gate-switch {
+  display: inline-flex; align-items: center; gap: 12px; height: 38px; padding: 0 14px 0 12px; border: 0; border-radius: 999px;
+  cursor: pointer; font: inherit; font-size: 13px; color: var(--ink-2);
+  background: color-mix(in srgb, var(--ink) 6%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.gate-switch:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.gate-switch:focus-visible { outline: 1px solid var(--ink-2); outline-offset: 3px; }
+.gate-switch[aria-checked="true"] { color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255, 58, 38, 0.45); }
+.gate-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; width: 22px; }
+.gate-eq i { width: 2px; height: 3px; background: currentColor; border-radius: 1px; opacity: 0.6; }
+.gate-switch[aria-checked="true"] .gate-eq i { background: var(--accent); opacity: 1; }
+.gate-switch[aria-checked="true"] .gate-eq i:nth-child(1) { height: 6px; }
+.gate-switch[aria-checked="true"] .gate-eq i:nth-child(2) { height: 11px; }
+.gate-switch[aria-checked="true"] .gate-eq i:nth-child(3) { height: 8px; }
+.gate-switch[aria-checked="true"] .gate-eq i:nth-child(4) { height: 14px; }
+.gate-switch[aria-checked="true"] .gate-eq i:nth-child(5) { height: 5px; }
+.gate-switch .gate-state { min-width: 6.2em; text-align: left; }
+.gate-knob { width: 28px; height: 16px; border-radius: 999px; position: relative; background: rgba(242, 238, 231, 0.16); }
+.gate-knob::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink-2); }
+.gate-switch[aria-checked="true"] .gate-knob { background: var(--accent); }
+.gate-switch[aria-checked="true"] .gate-knob::after { left: 14px; background: #fff; }
+.loader-k { color: var(--ink-3); }
+
+/* ---------- small screens ---------- */
+@media (max-width: 720px) {
+  .gate-index, .gate-right { display: none; }
+  .gate-top { grid-template-columns: 1fr auto; }
+  .gate-go { --s: 128px; }
+  .gate-go .gate-core { width: 80px; height: 80px; }
+  .gate-sub { margin: 14px 18px 26px; }
+  .gate-foot { grid-template-columns: 1fr; justify-items: center; }
+  .gate-hint { display: none; }
+}
+@media (max-height: 640px) and (min-width: 721px) {
+  .gate-sub { margin: 12px 0 18px; }
+  .gate-sound { margin-top: 16px; }
+}

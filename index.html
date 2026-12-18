@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" class="gate">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Zain Hamza | Brand &amp; Visual Designer</title>
+    <meta name="description" content="Zain Hamza is a brand, UI/UX and visual designer. Identities, interfaces, motion and graphics, from first sketch to final file." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="/fonts/geist-latin-var.woff" as="font" type="font/woff" crossorigin />
+        <script type="module" crossorigin src="/assets/main-DfVMrLME.js"></script>
+        <link rel="stylesheet" crossorigin href="/assets/main-GjtkQM0j.css">
+        <link rel="stylesheet" href="/assets/gate.css?v=3">
+      </head>
+  <body>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="scroll" aria-hidden="true"></div>
+
+    <footer class="footer" id="footer">
+      <div class="ft-bar">
+        <div class="ft-l">
+          <p class="ft-kick mono"><span class="ft-dot" aria-hidden="true"></span>Open for new work · 2026</p>
+          <h2 class="ft-title">Let’s design <em>what’s next.</em></h2>
+        </div>
+        <div class="ft-r">
+          <div class="ft-cta">
+            <a class="ft-mail" href="mailto:shzainhamza@gmail.com?subject=Design%20project%20enquiry">shzainhamza@gmail.com<span aria-hidden="true">→</span></a>
+            <a class="ft-book" href="https://zainhamza.com/book-a-call" target="_blank" rel="noopener">Book a call</a>
+          </div>
+          <nav class="ft-links mono" aria-label="Elsewhere">
+            <a href="https://zainhamza.com" target="_blank" rel="noopener">Portfolio ↗</a>
+            <a href="https://x.com/shzainhamza" target="_blank" rel="noopener">X ↗</a>
+            <a href="https://www.linkedin.com/in/zainhamza/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </nav>
+        </div>
+        <div class="ft-base mono">
+          <span>© 2026 Zain Hamza</span>
+          <button class="ft-again mono" data-jump="0">Begin again ↑</button>
+        </div>
+      </div>
+    </footer>
+
+    <main id="ui">
+      <header class="top">
+        <a class="mark" href="#" data-jump="0" aria-label="Zain Hamza, back to start">
+          <span class="mark-pic" aria-hidden="true"><img src="/media/profile.webp" alt="" onerror="this.remove()" /><b>ZH</b></span>
+          <span class="mark-word">Zain&nbsp;Hamza</span>
+        </a>
+        <div class="counter mono" aria-live="polite"><span id="count-now">00</span><span class="counter-sep">/</span><span>06</span></div>
+        <div class="top-r">
+          <button class="sound-btn mono" id="sound-btn" aria-pressed="false" aria-label="Sound">Sound <span>off</span></button>
+          <button class="index-btn mono" id="index-btn" aria-expanded="false" aria-controls="index">Index</button>
+        </div>
+      </header>
+
+      <section class="intro" id="intro">
+        <h1 class="intro-title">Zain Hamza. Brand, interface and visual design, by one designer.</h1>
+      </section>
+
+      <section class="chapter" id="chapter" aria-live="polite">
+        <div class="ch-meta mono"><span class="ch-num" id="ch-num">01</span><span class="ch-rule"></span><span class="ch-kicker">Chapter</span></div>
+        <h2 class="ch-title" id="ch-title"></h2>
+        <p class="ch-line" id="ch-line"></p>
+        <dl class="ch-stats" id="ch-stats"></dl>
+      </section>
+
+      <div class="work-labels" id="work-labels"></div>
+      <div class="frame-tags" id="frame-tags" aria-hidden="true"></div>
+
+      <section class="finale" id="finale">
+        <p class="finale-kicker mono">Brand designer · UI/UX designer · Visual designer</p>
+        <h2 class="finale-title">One designer. <em>One thread.</em></h2>
+      </section>
+
+      <nav class="rail" id="rail" aria-label="Chapters"></nav>
+
+      <div class="scroll-cue mono" id="cue"><span>Scroll</span><i></i></div>
+
+      <!-- the way to the simple card portfolio: a word pill and an arrow pill -->
+      <div class="basic">
+        <a class="basic-pill basic-x" href="https://x.com/shzainhamza" target="_blank" rel="noopener" aria-label="Zain on X"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg></a>
+        <a class="basic-pill basic-book" href="https://zainhamza.com/book-a-call" target="_blank" rel="noopener">Book a call</a>
+        <a class="basic-pill basic-go" href="https://zainhamza.com/" target="_blank" rel="noopener" aria-label="Visit my basic portfolio">Visit basic portfolio<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+      </div>
+
+      <nav class="index open" id="index">
+        <ol id="index-list"></ol>
+      </nav>
+    </main>
+
+    <div class="work-modal" id="work-modal" role="dialog" aria-modal="true" aria-labelledby="wm-title" aria-hidden="true">
+      <div class="wm-backdrop" data-close></div>
+      <article class="wm-glass">
+        <header class="wm-head">
+          <h3 class="wm-title" id="wm-title"></h3>
+          <p class="wm-desc" id="wm-desc"></p>
+          <button class="wm-close" data-close aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+        </header>
+        <div class="wm-stage" id="wm-stage"></div>
+        <footer class="wm-foot">
+          <div class="wm-thumbs" id="wm-thumbs"></div>
+          <nav class="wm-nav" aria-label="Media"><button id="wm-prev" aria-label="Previous">←</button><button id="wm-next" aria-label="Next">→</button></nav>
+        </footer>
+      </article>
+    </div>
+
+    <!-- entry screen: loads the scene, then lets the visitor in (styles in gate.css, behaviour in gate.js) -->
+    <div id="loader">
+      <div class="gate-bg" aria-hidden="true"><i class="gate-thread"></i><i class="gate-vignette"></i><i class="gate-grain"></i></div>
+      <div class="gate-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+
+      <header class="gate-top mono">
+        <span class="gate-id"><span class="mark-line" aria-hidden="true"></span><span class="mark-word">Zain&nbsp;Hamza</span></span>
+        <span class="gate-count"><b id="gate-pct">00</b><em>/</em>100</span>
+        <span class="gate-right">Portfolio · 2026</span>
+      </header>
+
+      <ol class="gate-index mono" aria-label="Chapters">
+        <li><small>01</small>One designer<span class="gate-peek">Brand, UI/UX and visual designer.</span></li>
+        <li><small>02</small>Good design is felt<span class="gate-peek">A pause on why craft matters.</span></li>
+        <li><small>03</small>A new frame of mind<span class="gate-peek">Every craft, one frame.</span></li>
+        <li><small>04</small>The work<span class="gate-peek">Concept projects, real case studies soon.</span></li>
+        <li><small>05</small>Crafted<span class="gate-peek">Identities, interfaces and campaigns.</span></li>
+        <li><small>06</small>What’s next<span class="gate-peek">Bring the idea. I’ll design it to launch.</span></li>
+      </ol>
+
+      <div class="loader-inner">
+        <div class="gate-loading">
+          <p class="gate-k mono"><span>Tying the thread</span><span class="ch-rule"></span><span>Loading the story</span></p>
+          <p class="gate-num" id="gate-num" aria-hidden="true">000</p>
+          <p class="loader-p" id="loader-p" hidden>000</p>
+          <div class="loader-bar"><i id="loader-fill"></i></div>
+        </div>
+
+        <div class="loader-enter">
+          <h2 class="gate-title">One designer.<em> One thread.</em></h2>
+          <p class="gate-sub">A short story told in 3D. Scroll to move through it, and move your cursor to look around.</p>
+
+          <button type="button" class="gate-go" data-enter="sound" aria-label="Enter the site with sound">
+            <svg class="gate-ring" viewBox="0 0 148 148" aria-hidden="true">
+              <defs><path id="gate-ring-path" d="M74,74 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0" /></defs>
+              <text><textPath href="#gate-ring-path" textLength="384">Enter · One thread · Zain Hamza ·</textPath></text>
+            </svg>
+            <span class="gate-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="gate-core">Enter</span>
+          </button>
+
+          <div class="gate-sound">
+            <button type="button" class="gate-switch" role="switch" aria-checked="true" aria-label="Sound">
+              <span class="gate-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="gate-state">Sound on</span>
+              <span class="gate-knob" aria-hidden="true"></span>
+            </button>
+            <p class="mono loader-k">Best with headphones</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="gate-foot mono">
+        <span class="gate-open"><i class="gate-dot" aria-hidden="true"></i>Open for new work · 2026</span>
+        <span></span>
+        <span class="gate-hint">Scroll after you enter<i aria-hidden="true"></i></span>
+      </footer>
+    </div>
+    <script src="/assets/gate.js?v=3"></script>
+
+    <div id="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"></i></div>
+  </body>
+</html>
