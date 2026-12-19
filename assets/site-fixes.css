@@ -1,0 +1,20 @@
+/* Layout fixes for the site UI shown after entering.
+   The chapter list (.index) and the progress rail (.rail) shared the same right-hand column, so on
+   shorter windows the rail ran through the list. Give each its own column: the list moves left,
+   the rail runs beside it from the first chapter down. The rail's own labels repeat the list,
+   so they are hidden. */
+
+.index { right: calc(var(--gutter) + 34px); }
+
+.rail {
+  right: calc(var(--gutter) - 6px);
+  top: calc(var(--gutter) * 1.9 + 4px);
+  transform: none;
+  height: min(46vh, 380px);
+}
+.rail a span { display: none; }
+
+@media (max-width: 720px) {
+  .index { right: calc(var(--gutter) + 30px); }
+  .rail { top: 60px; height: min(34vh, 300px); }
+}
