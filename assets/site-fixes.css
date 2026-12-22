@@ -14,6 +14,11 @@
 }
 .rail a span { display: none; }
 
+/* At the footer the floating "Visit basic portfolio" pill fades out, but its links set their own
+   pointer-events, so the invisible pill still caught clicks meant for "Begin again" beneath it. */
+body.footer-on .basic,
+body.footer-on .basic * { pointer-events: none !important; }
+
 @media (max-width: 720px) {
   .index { right: calc(var(--gutter) + 30px); }
   .rail { top: 60px; height: min(34vh, 300px); }
