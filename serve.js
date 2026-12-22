@@ -9,7 +9,7 @@ const port = Number(process.argv[2]) || 5173;
 const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.woff': 'font/woff', '.woff2': 'font/woff2',
-  '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml',
+  '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
   '.webm': 'video/webm', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg',
   '.glb': 'model/gltf-binary', '.json': 'application/json',
 };
